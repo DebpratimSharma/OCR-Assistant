@@ -1,8 +1,5 @@
-const BACKEND_URL = "http://localhost:8787/api/solve-image";
+const BACKEND_URL = "https://ocr-assistant-production.up.railway.app/api/solve-image";
 
-// API key is now handled server-side (not stored in extension)
-
-// Listen for messages from the popup script
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === "PROCESS_IMAGE_SOLVER") {
     fetchAnswerFromBackend(message.imageData)
@@ -14,7 +11,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         sendResponse({ success: false, error: error.message || "Backend analysis failed." });
       });
     
-    return true; // Keeps the sendResponse channel open for the async fetch
+    return true;
   }
 });
 
@@ -29,10 +26,10 @@ async function fetchAnswerFromBackend(imageData) {
 3. Solve the question if enough information is visible.
 4. Provide a concise explanation.
 
-Format your response as:
+Use this format when it fits the visible content:
 [Question Text]
 [Options]
-Correct Answer: [Option Letter]
+Answer: [Option Letter or Text]
 Explanation: [Concise Explanation]`;
 
   try {
