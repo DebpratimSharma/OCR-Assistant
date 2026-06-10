@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Vision Solver",
+  "version": "2.0",
+  "description": "Uses Gemini Vision API to solve questions directly from images or Canvas.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost:8787/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Analyze Question (Image)"
+  }
+}
