@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | OCR Study Assistant</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --accent: #2563eb;
+      --panel: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+    }
+
+    main {
+      width: min(880px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 48px 0;
+    }
+
+    article {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 32px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    h1,
+    h2 {
+      line-height: 1.25;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+    }
+
+    h2 {
+      margin: 32px 0 8px;
+      font-size: 20px;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    ul {
+      margin: 0 0 14px;
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 6px 0;
+    }
+
+    .meta {
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: #eff6ff;
+      padding: 12px 14px;
+      margin: 20px 0;
+      color: #1e3a8a;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    code {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    @media (max-width: 640px) {
+      main {
+        width: min(100% - 20px, 880px);
+        padding: 20px 0;
+      }
+
+      article {
+        padding: 22px;
+      }
+
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article>
+      <h1>Privacy Policy for OCR Study Assistant</h1>
+      <p class="meta">Effective date: June 10, 2026</p>
+
+      <p>
+        OCR Study Assistant is a Chrome extension that helps users analyze visible study or practice material from screenshots. This Privacy Policy explains what information the extension processes, how it is used, and what choices you have.
+      </p>
+
+      <h2>Information We Process</h2>
+      <p>
+        When you open or click the extension, OCR Study Assistant captures an image of the currently visible browser tab. This screenshot may include text, images, or other content visible on the page at that moment.
+      </p>
+      <p>
+        The extension does not continuously monitor browsing activity. It does not read the page DOM, collect form fields directly, track keystrokes, or capture screenshots in the background.
+      </p>
+
+      <h2>How We Use Information</h2>
+      <p>
+        The captured screenshot is sent to our backend service for OCR and AI analysis. The purpose is to extract visible study content and return a concise explanation or answer in the extension popup.
+      </p>
+      <p>
+        We use this data only to provide the requested analysis feature.
+      </p>
+
+      <h2>Backend and AI Processing</h2>
+      <p>
+        Screenshots are sent from the extension to our backend endpoint hosted on Railway. The backend forwards the image and prompt to the configured Google Gemini API for analysis.
+      </p>
+      <p>
+        The Gemini API key is stored only on the backend server and is not included in the Chrome extension.
+      </p>
+
+      <h2>Data Storage</h2>
+      <p>
+        OCR Study Assistant is not designed to store screenshots or generated answers. The current backend processes each request and returns the result to the extension popup.
+      </p>
+      <p>
+        Hosting providers, API providers, or infrastructure services may temporarily process technical logs needed for security, debugging, abuse prevention, and service operation.
+      </p>
+
+      <h2>Data Sharing</h2>
+      <p>
+        We do not sell user data. Screenshot data may be processed by the following service providers only as needed to operate the extension:
+      </p>
+      <ul>
+        <li>Railway, for backend hosting and request handling.</li>
+        <li>Google Gemini API, for OCR and AI analysis.</li>
+      </ul>
+
+      <h2>Permissions</h2>
+      <p>
+        The extension requests the <code>activeTab</code> permission so it can capture the currently visible tab only after the user invokes the extension. It also uses host permission for the backend domain so it can send the screenshot to the analysis service.
+      </p>
+
+      <h2>User Choices</h2>
+      <p>
+        You can choose not to use the extension on pages that contain sensitive information. You can disable or uninstall the extension at any time from <code>chrome://extensions</code>.
+      </p>
+
+      <h2>Children's Privacy</h2>
+      <p>
+        OCR Study Assistant is intended for general study and productivity use. It is not directed toward children under 13, and we do not knowingly collect personal information from children.
+      </p>
+
+      <h2>Security</h2>
+      <p>
+        We use HTTPS for communication with the backend. No method of transmission or processing is perfectly secure, but we take reasonable steps to limit data handling to what is needed for the extension's functionality.
+      </p>
+
+      <h2>Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy if the extension's data practices change. Updates will be posted on this page with a new effective date.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        For privacy questions, requests, or concerns, contact us at:
+        <a href="mailto:debpratimsharma33@gmail.com">debpratimsharma33@gmail.com</a>
+      </p>
+    </article>
+  </main>
+</body>
+</html>
