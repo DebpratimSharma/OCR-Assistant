@@ -71,7 +71,7 @@ async function postImageForAnalysis(payload) {
   const data = await readJsonResponse(response);
 
   if (!response.ok) {
-    const backendMessage = data?.error || response.statusText || "Backend request failed.";
+    const backendMessage = formatBackendError(data, response.statusText);
     throw new Error(`Backend HTTP ${response.status}: ${backendMessage}`);
   }
 
@@ -94,4 +94,26 @@ async function readJsonResponse(response) {
 
 function wait(milliseconds) {
   return new Promise(resolve => setTimeout(resolve, milliseconds));
+}
+
+function formatBackendError(data, fallbackMessage) {
+  if (!data || typeof data !== "object") {
+    return fallbackMessage || "Backend request failed.";
+  }
+
+  const parts = [];
+
+  if (data.code) {
+    parts.push(data.code);
+  }
+
+  if (data.error) {
+    parts.push(data.error);
+  }
+
+  if (data.detail) {
+    parts.push(data.detail);
+  }
+
+  return parts.join(": ") || fallbackMessage || "Backend request failed.";
 }

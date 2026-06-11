@@ -24,7 +24,10 @@ app.use(
         return;
       }
 
-      callback(new Error('Origin is not allowed by CORS'));
+      const error = new Error('Origin is not allowed by CORS');
+      error.status = 403;
+      error.code = 'ORIGIN_NOT_ALLOWED';
+      callback(error);
     },
   }),
 );
@@ -45,7 +48,10 @@ app.get('/health', (_request, response) => {
 app.post('/api/solve-image', async (request, response, next) => {
   try {
     if (!GEMINI_API_KEY) {
-      response.status(500).json({ error: 'GEMINI_API_KEY is not configured on the server.' });
+      response.status(500).json({
+        error: 'GEMINI_API_KEY is not configured on the server.',
+        code: 'GEMINI_API_KEY_MISSING',
+      });
       return;
     }
 
@@ -73,16 +79,26 @@ app.post('/api/solve-image', async (request, response, next) => {
 
 app.use((error, _request, response, _next) => {
   const status = error.status || 500;
+  const code = error.code || (status >= 500 ? 'SERVER_ERROR' : 'REQUEST_FAILED');
   const message =
     status >= 500 && process.env.NODE_ENV === 'production'
       ? 'Backend request failed.'
       : error.message;
 
-  if (status >= 500) {
-    console.error(error);
+  if (status >= 500 || code === 'ORIGIN_NOT_ALLOWED' || process.env.NODE_ENV !== 'production') {
+    console.error({
+      code,
+      status,
+      message: error.message,
+      stack: error.stack,
+    });
   }
 
-  response.status(status).json({ error: message });
+  response.status(status).json({
+    error: message,
+    code,
+    ...(error.detail ? { detail: error.detail } : {}),
+  });
 });
 
 app.listen(PORT, () => {
@@ -163,8 +179,10 @@ async function analyzeImageWithGemini({ imageBase64, mimeType, prompt }) {
 
   if (!geminiResponse.ok) {
     const detail = payload?.error?.message || `Gemini returned HTTP ${geminiResponse.status}`;
-    const error = new Error(detail);
-    error.status = geminiResponse.status;
+    const error = new Error('Gemini request failed.');
+    error.status = geminiResponse.status >= 500 ? 502 : geminiResponse.status;
+    error.code = 'GEMINI_REQUEST_FAILED';
+    error.detail = `Gemini HTTP ${geminiResponse.status}: ${detail}`;
     throw error;
   }
 
@@ -177,6 +195,7 @@ async function analyzeImageWithGemini({ imageBase64, mimeType, prompt }) {
   if (!text) {
     const error = new Error('Gemini did not return any answer text.');
     error.status = 502;
+    error.code = 'GEMINI_EMPTY_RESPONSE';
     throw error;
   }
 
