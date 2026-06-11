@@ -10,16 +10,22 @@ const PORT = Number(process.env.PORT || 8787);
 const REQUEST_LIMIT = process.env.REQUEST_LIMIT || '10mb';
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || '')
+const SHARED_EXTENSION_ORIGIN = 'chrome-extension://ghclmmlfkpiahdcafnenappjkndgleim';
+const ALLOWED_ORIGINS = new Set([
+  SHARED_EXTENSION_ORIGIN,
+  ...(process.env.ALLOWED_ORIGINS || '')
   .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+  .map(normalizeOrigin)
+  .filter(Boolean),
+]);
 
 app.use(helmet());
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || ALLOWED_ORIGINS.length === 0 || ALLOWED_ORIGINS.includes(origin)) {
+      const normalizedOrigin = normalizeOrigin(origin);
+
+      if (!origin || ALLOWED_ORIGINS.has(normalizedOrigin)) {
         callback(null, true);
         return;
       }
@@ -27,6 +33,7 @@ app.use(
       const error = new Error('Origin is not allowed by CORS');
       error.status = 403;
       error.code = 'ORIGIN_NOT_ALLOWED';
+      error.detail = `Received origin: ${origin}`;
       callback(error);
     },
   }),
@@ -124,6 +131,17 @@ function parseImagePayload(imageBase64, fallbackMimeType = 'image/png') {
     mimeType: typeof fallbackMimeType === 'string' ? fallbackMimeType : 'image/png',
     data: trimmed.replace(/\s/g, ''),
   };
+}
+
+function normalizeOrigin(origin) {
+  if (typeof origin !== 'string') {
+    return '';
+  }
+
+  return origin
+    .trim()
+    .replace(/^['"]|['"]$/g, '')
+    .replace(/\/+$/g, '');
 }
 
 function buildPrompt(userPrompt) {
