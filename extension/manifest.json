@@ -2,6 +2,7 @@
   "manifest_version": 3,
   "name": "OCR Study Assistant",
   "version": "2.0.1",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqOVTZdA0lqtcI+MEl70Q0UFfBHf11nSzOLfHr9mXZMhiYm0u8ZQ4+ZSc7tj94pmTQuugWlAKxifmR45breLuz75bSvtB2yUOQUOc9ZbMSD0vdvRNXIp3/ZrUqu8lbLqK5TdmB6xNnTe4bgWlXHsEnVo7knAFzQrIicbseq41nACPs1NemP8574FHRlDYEqGhpov2SNtxlQzf+wDJsXwR5NOTudZiHxEX6wiSnRfbaCtpRPFWF9TG9sRMH+LnUFsI2VhZXYSsyeCY6SlqD4rfNHO7En6r1K8XxyXFKNQR/Rlj/nDTGCoXoY30TEPThMVFPoxabhpOGYOMK68V9urXLwIDAQAB",
   "description": "Reads visible study questions from screenshots and returns concise practice explanations.",
   "permissions": [
     "activeTab"

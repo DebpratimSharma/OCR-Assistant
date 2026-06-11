@@ -38,4 +38,5 @@ Disclose this in the Chrome Web Store privacy fields and in your hosted privacy 
 - Confirm `manifest.json` host permissions match the production backend origin.
 - Confirm Railway has `GEMINI_API_KEY` and `ALLOWED_ORIGINS` set.
 - Confirm no `.env`, backend files, or `node_modules` are included in the extension zip.
-- After Chrome Web Store assigns the final extension ID, add `chrome-extension://FINAL_EXTENSION_ID` to Railway `ALLOWED_ORIGINS`.
+- For shared unpacked installs, keep the `manifest.json` `key` field unchanged. It makes Chrome use the stable extension ID `ghclmmlfkpiahdcafnenappjkndgleim`.
+- Add `chrome-extension://ghclmmlfkpiahdcafnenappjkndgleim` to Railway `ALLOWED_ORIGINS`.
